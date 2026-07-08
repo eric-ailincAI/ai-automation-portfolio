@@ -1,0 +1,556 @@
+{
+  "name": "Test_RAG_Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analizza il tono di questa email: {{ $json.snippet }}. \nRispondi solo con una parola: Arrabbiato, Confuso o Neutro.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "cf4b16a5-96c8-42cc-991b-936d23879c8a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        224
+      ],
+      "id": "92097658-eb4b-4c66-9598-77b6eb7681d0",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QVjwrB3lNsWavDx0",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Ecco l'email del cliente da elaborare e a cui rispondere:\n{{ $node[\"Gmail Trigger\"].json.snippet }}",
+        "options": {
+          "systemMessage": "=Tu sei l'assistente di supporto di TechNova. Riceverai un'email da un cliente. Il tuo compito è rispondere alle sue domande usando esclusivamente le informazioni commerciali estratte dal tool Qdrant.\nSe l'email contiene dettagli personali come budget o cifre, ignorali per la ricerca e concentrati sull'estrarre dal tool le informazioni relative ai prodotti o alle spedizioni menzionate. Se non trovi nulla, rispondi usando le informazioni generali presenti nel database."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        384,
+        0
+      ],
+      "id": "0500d668-a19d-49f1-a3ed-a9f5887f2434",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        384,
+        304
+      ],
+      "id": "15de1cdb-d885-427a-82eb-a0528ebe4235",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QVjwrB3lNsWavDx0",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "vector_store_key"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        -16,
+        688
+      ],
+      "id": "71cebbff-f964-4204-83ad-0c5820f5cb35",
+      "name": "Simple Vector Store"
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "FAQ - TechNova Italia\n\n1. Metodi di pagamento: carte di credito, PayPal, Apple Pay, Google Pay, bonifico\n2. Garanzia: 2 anni dalla data di consegna per difetti di fabbrica\n3. Reso: gratuito entro 30 giorni dalla data di consegna (non acquisto)\n4. Spedizioni: Italia e UE. Italia gratuita sopra 50€, 2-3 giorni. Europa 9,90€, 4-7 giorni\n5. Assistenza: email gratuita a vita + telefono lun-ven 9-18 gratuita per 12 mesi\n6. IVA: inclusa al 22%\n7. Modifica ordine: solo entro 1 ora dalla conferma\n8. Sconti: 10% studenti universitari, listini B2B per aziende\n9. Prodotto danneggiato: contattare entro 48h con foto, sostituzione immediata",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        688
+      ],
+      "id": "0caab759-e186-4108-a44c-d6081634e497",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        240,
+        944
+      ],
+      "id": "ca4b6ef4-9b76-44e6-898b-21cb2eeac48e",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        880
+      ],
+      "id": "f8de1358-969a-4fa2-a7f5-01af54e778f5",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QVjwrB3lNsWavDx0",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "632efea7-8d24-47cd-8a76-ca6ec69d0e4b",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qLduCaAKLBuZIFTh",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        480,
+        464
+      ],
+      "id": "2a598876-c02d-4303-9ad5-02f85f943ead",
+      "name": "Embeddings Google Gemini1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QVjwrB3lNsWavDx0",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Usa questo strumento per rispondere a tutte le domande dei clienti riguardanti TechNova Italia, inclusi tempi di spedizione, politiche di reso e dettagli sui prodotti.",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "=technova_faq",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        256
+      ],
+      "id": "eac9b4a5-36d2-4360-af0f-2c60e82eb9d4",
+      "name": "Qdrant Vector Store",
+      "credentials": {
+        "qdrantApi": {
+          "id": "OiBygTDqmrfX07Ue",
+          "name": "QdrantApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analizza l'email originale: {{ $node[\"Gmail Trigger\"].json.snippet }} ed estrai le informazioni richieste.",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        912,
+        0
+      ],
+      "id": "2a5e74b5-1b3f-467e-83b3-5c2418c37e85",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        912,
+        224
+      ],
+      "id": "1cccef41-a714-4341-86e6-901687b42ad9",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "QVjwrB3lNsWavDx0",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ixbwJKRkzc8C9uNjQrlFPPYABQZsAEyp5dSYE5_s2Gk",
+          "mode": "list",
+          "cachedResultName": "Lead TechNova",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ixbwJKRkzc8C9uNjQrlFPPYABQZsAEyp5dSYE5_s2Gk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Foglio1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ixbwJKRkzc8C9uNjQrlFPPYABQZsAEyp5dSYE5_s2Gk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Data": "={{ $now }}",
+            "Tono": "={{ $node[\"AI Agent\"].json.output }}",
+            "Budget": "={{ $node[\"AI Agent2\"].json.output.budget }}",
+            "Prodotto": "={{ $node[\"AI Agent2\"].json.output.prodotto }}",
+            "Risposta AI": "={{ $node[\"AI Agent1\"].json.output }}",
+            "Email": "={{ $node[\"Gmail Trigger\"].json[\"From\"].match(/<([^>]+)>/)[1] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tono",
+              "displayName": "Tono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Prodotto",
+              "displayName": "Prodotto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Risposta AI",
+              "displayName": "Risposta AI",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1264,
+        0
+      ],
+      "id": "ccc64732-c687-457b-b399-43b3ca30b983",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hTi1AymEGYkz1nw4",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"prodotto\": \"Robot Pro\",\n  \"budget\": 1500,\n  \"priorita\": \"Alta\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1104,
+        208
+      ],
+      "id": "38660252-c183-416c-9209-f6a8de5bd319",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $node[\"Gmail Trigger\"].json.id }}",
+        "emailType": "text",
+        "message": "={{ $node[\"AI Agent1\"].json.output }}",
+        "options": {
+          "replyToSenderOnly": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1472,
+        0
+      ],
+      "id": "da495ecd-d4e8-4863-9814-03fe01e0a070",
+      "name": "Send response",
+      "webhookId": "733f5bf7-0293-4bb6-8c66-b0edd4eb974a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qLduCaAKLBuZIFTh",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Vector Store": {
+      "ai_vectorStore": [
+        []
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        []
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "684359ff-53ac-467e-980e-0476a26f2364",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0fea0c5f27cb138db323d451c2c161ebe5fc676c83dd09baa0341749de02decd"
+  },
+  "id": "6oJsjJJrKlq9adF6",
+  "tags": []
+}
