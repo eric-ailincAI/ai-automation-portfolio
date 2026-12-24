@@ -1,78 +1,60 @@
-# 👋 Hi, I'm Eric — AI Automation Specialist in Training
+# 👋 Hi, I'm Eric · AI Automation Specialist in Training
 
-> 4th-year student in Computer Science & Telecommunications at IIS Vittorio Veneto, Italy (graduating June 2027).
-> Building AI-powered automation products for real clients.
+![n8n](https://img.shields.io/badge/n8n-workflows-EA4B71?logo=n8n&logoColor=white)
+![Python](https://img.shields.io/badge/Python-ML-3776AB?logo=python&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-self--hosted-2496ED?logo=docker&logoColor=white)
 
----
-
-## 🚀 What I'm Building
-
-I specialize in **AI workflow automation** — connecting large language models (LLMs) with tools and APIs to build products that work autonomously for clients.
-
-My current focus: designing and building **AI agents and automated workflows** using n8n, Flowise, and leading AI models.
+> 5th-year student in Computer Science & Telecommunications at IIS Vittorio Veneto, Italy (graduating June 2027).
+> I build AI-powered automations that connect LLMs with real tools and APIs.
 
 ---
 
 ## 📁 Projects
 
-### 🤖 [RAG Chatbot — TechNova Customer Support & Lead Qualification](./rag-chatbot)
-Automated customer support system that reads incoming emails, answers using a company knowledge base (RAG), and extracts lead qualification data — no manual intervention.
-
-**Stack:** n8n · Gemini · Qdrant · Gmail · Google Sheets
-**Status:** ✅ Working and tested
-
-### 📋 [Lead Qualification AI](./lead-qualification-ai)
-Design blueprint for a system that automatically qualifies inbound leads by crossing declared budget with message specificity, routing each lead to the right follow-up action.
-
-**Stack (planned):** n8n · Claude/Gemini · Gmail · CRM
-**Status:** 📐 Design completed, not yet implemented
-
----
-
-## 🛠️ Tech Stack
-
-### AI & LLMs
-- **Claude (Anthropic)** — reasoning, text generation, prompt engineering
-- **Gemini (Google)** — multimodal input, Google Workspace integration, real-time search
-- **Perplexity API** — real-time web search in workflows
-- **Google Antigravity** — AI-assisted design and blueprinting for automation architecture
-
-### Automation & Workflow
-- **n8n** — primary workflow orchestration engine (self-hosted on Docker)
-- **Flowise** — visual AI agent builder (LangChain-based)
-- **Docker** — local environment for self-hosted tools
-- **Notion API** — data storage and output management
-
-### Development
-- Languages: C, Java, C#, PowerShell, HTML, CSS
-- Tools: VS Code, Google AI Studio, Hoppscotch
-- OS: Windows 11 + WSL2 (Ubuntu)
+| Project | What it does | Stack | Status |
+| --- | --- | --- | --- |
+| 🤖 [**RAG Chatbot · TechNova**](./rag-chatbot) | Answers customer emails from a knowledge base and extracts lead data | n8n · Gemini · Qdrant · Gmail · Google Sheets | ✅ Working and tested |
+| 📋 [**Lead Qualification AI**](./lead-qualification-ai) | Routes inbound leads by budget and message specificity | n8n · LLM · Gmail · CRM | 📐 Design only |
 
 ---
 
 ## 💼 Experience
 
-**Eurogroup S.p.A.** — Industrial Automation Technician *(May–June 2025)*
-Material management, assembly and installation of power supply panels on industrial machinery.
+**iDempiere Consulting** · Work placement, software & AI *(Sep 2026)*
+- Reporting with JasperStudio, Flutter app maintenance, end-to-end testing with Playwright
+- Set up the OpenCode agent with custom skills and instructions for the company's developer
+- Proposed a customer-management automation with a demo
+
+**Quantasoft**, Prague · Erasmus+ traineeship, AI/ML *(Jun 2026)*
+- Benchmarked open-source computer vision models for face attribute analysis and person re-identification
+- Built reproducible Python/ONNX inference pipelines from scratch and solved non-AVX2 CPU compatibility issues
+- Designed cross-dataset evaluation (Rank-1, Rank-5, mAP) and wrote technical reports
+
+**Eurogroup S.p.A.** · Industrial Automation Technician *(May–Jun 2025)*
+- Material management, assembly and installation of power supply panels on industrial machinery
 
 **Green School Project** *(Oct 2023 – present)*
-Development of digital tools (websites, apps, software) supporting school ecological initiatives.
+- Websites, apps and software supporting school ecological initiatives
+
+---
+
+## 🛠️ Tech Stack
+
+| Area | Tools |
+| --- | --- |
+| **AI & LLMs** | Claude · Gemini · RAG · prompt engineering · Google Antigravity |
+| **Automation** | n8n (self-hosted) · Docker · Qdrant · Notion API |
+| **Machine Learning** | ONNX Runtime · OpenCV · PyTorch · scikit-learn |
+| **Development** | Python · Java · C · C# · PowerShell · HTML/CSS · Git · Linux · Windows 11 + WSL2 |
 
 ---
 
 ## 🌍 Languages
 
-- 🇮🇹 Italian — Native
-- 🇷🇴 Romanian — Native
-- 🇬🇧 English — B2
-
----
+🇮🇹 Italian (native) · 🇷🇴 Romanian (native) · 🇬🇧 English (B2)
 
 ## 📫 Contact
 
-- 📧 artificiale08@gmail.com
-- 📍 Vittorio Veneto (TV), Italy
-
----
+📧 artificiale08@gmail.com · 📍 Vittorio Veneto (TV), Italy
 
 > *"The best way to learn automation is to automate something real."*
